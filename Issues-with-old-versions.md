@@ -1,0 +1,127 @@
+# Skins / capes don't load
+
+This is because the URLs used to download skins and capes have changed, as well as the format of the requests.
+
+Previous skin URLs include:
+
+- http://www.minecraft.net/skin/(username).png
+- http://s3.amazonaws.com/MinecraftSkins/(username).png
+- http://skins.minecraft.net/MinecraftSkins/(username).png
+
+Previous cape URLs include:
+
+- http://www.minecraft.net/cloak/get.jsp?user=(username), which would re-direct to http://www.minecraft.net/cloak/(a cape).png
+- http://s3.amazonaws.com/MinecraftCloaks/(username).png
+- http://skins.minecraft.net/MinecraftCloaks/(username).png
+
+It's [unlikely](https://bugs.mojang.com/browse/WEB-985) these endpoints will be restored in the future.
+
+Solution:
+
+Skin and cape URLs must be re-directed, proxied, or replaced through other means. Modern skin download methods using the [Mojang API](https://wiki.vg/Mojang_API) require a UUID as well as parsing JSON responses and decoding base 64.
+
+RetroWrapper's server emulator handles skin and cape requests using the [Mojang API](https://wiki.vg/Mojang_API). It [gets the UUID](https://wiki.vg/Mojang_API#Username_to_UUID) of the player, and [requests the skin URL](https://wiki.vg/Mojang_API#UUID_to_Profile_and_Skin.2FCape), downloads the skin and caches it on disk and in memory, and sends the downloaded skin to the client. Skins and capes can then be retrieved offline in the future.
+
+# Skins don't display properly
+
+Minecraft skin formats have changed over time. Most recently, skins were expanded from 32×64 to 64×64 to add new layers, and the slim arms ("Alex") format was added. When requesting the skin / cape URL with the Mojang API, the response also includes if the skin is a slim arms skin or not. Various old versions of Minecraft also have slight differences in how skins are parsed (TODO [research this](https://github.com/NeRdTheNed/RetroWrapper/issues/15)).
+
+Solution:
+
+Skins can be overlayed, stretched, and cropped to the correct size on older versions which do not support slim arms and 64×64 skins. Currently, RetroWrapper only crops skins, but I plan to add overlay and stretching support in the future.
+
+# Sounds don't load
+
+The URLs used to host resource files have changed over time, as well as the format of the resource index.
+
+Previous resource URLs include:
+
+- http://www.minecraft.net/resources/ (with a text-based index format)
+- http://s3.amazonaws.com/MinecraftResources/ (with an XML based index format)
+
+Solution:
+
+The vanilla launcher solves this by just downloading files ahead of time, which generally works. The BetaCraft proxy is also a great solution, as it has per-version correct proxies and is generally easy to use.
+
+If you want to make your own solution, you can parse the assetIndex for the [client .json file](https://minecraft.fandom.com/wiki/Client.json), or use a fixed / custom index of your choosing. When not using per-version sounds, RetroWrapper uses a mix of [legacy.json](https://launchermeta.mojang.com/v1/packages/770572e819335b6c0a053f8378ad88eda189fc14/legacy.json) for the http://www.minecraft.net/resources/ endpoint, and [pre-1.6.json](https://launchermeta.mojang.com/v1/packages/3d8e55480977e32acd9844e545177e69a52f594b/pre-1.6.json) for the http://s3.amazonaws.com/MinecraftResources/ endpoint. [This page](https://wiki.vg/Game_files#Assets) describes the index format, and how to download a given asset from the Mojang servers.
+
+When http://www.minecraft.net/resources/ is requested (classic / indev), you should return a new line separated list of all files in the form (resource name),(resource size),(Unix timestamp).
+
+Example:
+
+```
+sound/step/stone3.ogg,6627,1246117587000
+sound/step/stone1.ogg,6695,1246117587000
+...
+music/calm2.ogg,1961732,1245702004000
+
+```
+
+This list should end with a new line.
+
+Of note that for these versions is that Mojang renamed "sound/random/wood click.ogg" in their current index to "sound/random/wood_click.ogg". This can be handled by changing the name of this file when parsing the asset index. I also filter the list of files to only include files which were available before the endpoint was changed, to possibly save on network requests and present a more authentic experience.
+
+When http://s3.amazonaws.com/MinecraftResources/ is requested, you should return an XML file corresponding to the [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html) format.
+
+Example:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+  <Name>MinecraftResources</Name>
+  <Prefix></Prefix>
+  <Marker></Marker>
+  <MaxKeys>1000</MaxKeys>
+  <IsTruncated>false</IsTruncated>
+  <Contents>
+    <Key>music/</Key>
+    <LastModified>2010-09-23T12:07:11.000Z</LastModified>
+    <ETag>&quot;d41d8cd98f00b204e9800998ecf8427e&quot;</ETag>
+    <Size>0</Size>
+    <StorageClass>STANDARD</StorageClass>
+  </Contents>
+  <Contents>
+    <Key>music/calm1.ogg</Key>
+    <LastModified>2010-10-30T19:51:26.000Z</LastModified>
+    <ETag>&quot;3c5b792652b43e9876b7e7b19c0b376b&quot;</ETag>
+    <Size>2530812</Size>
+    <StorageClass>STANDARD</StorageClass>
+  </Contents>
+...
+  <Contents>
+    <Key>streaming/where are we now.mus</Key>
+    <LastModified>2010-09-23T12:07:35.000Z</LastModified>
+    <ETag>&quot;5390ff05f81dec44a072ad137e9c1630&quot;</ETag>
+    <Size>1845255</Size>
+    <StorageClass>STANDARD</StorageClass>
+  </Contents>
+</ListBucketResult>
+```
+
+Many of these fields are not used. Each file, folder, and subfolder should at least have a contents entry with a key and size.
+
+Finally, of note for both when http://www.minecraft.net/resources/ and http://s3.amazonaws.com/MinecraftResources/ are requested, you should probably skip all top-level files (any files not in a folder).
+
+RetroWrapper caches all index .json files and asset files downloaded to folders corresponding to the index. Additionally, RetroWrapper checks the vanilla launcher's index cache (under assets/indexes) and asset cache (under assets/objects) for already downloaded files as well as various fallback locations (the resources folder, various locations relative to the launch directory if this is not the vanilla launcher etc) to save on network requests and allow better offline play.
+
+# Sounds aren't correct
+
+Unfortunately, Mojang only has one current sound index for all versions older than 1.6, meaning that each of those versions share the same sounds. Additionally, Mojang doesn't host older versions of sound files, such as the old door sound.
+
+Solution:
+
+RetroWrapper currently falls back on BetaCraft to get a sound index corresponding to the detected Minecraft version, and downloads / caches the few files not hosted by Mojang from BetaCraft. I plan to implement a custom solution in the future.
+
+# Authentication doesn't work
+
+Over time, the way that connecting to servers has changed, and a number of login endpoints have been changed or taken offline. See [Pokechu22's comment](https://bugs.mojang.com/browse/WEB-1429?focusedId=654620&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#comment-654620) for a full explanation of what endpoints are offline.
+
+Solution:
+
+Per [WEB-1429](https://bugs.mojang.com/browse/WEB-1429), it's possible that this will be fixed by Mojang in the future, so waiting a couple of years may fix this.
+
+Alternatively, the easiest way to patch this is to simply re-direct old endpoints to the [Minecraft.net](https://wiki.vg/Minecraft.net) equivalents.
+
+Using the [current API](https://wiki.vg/Protocol_Encryption) is a more robust solution if the older Minecraft.net endpoints stop working.
+
+RetroWrapper tries to use the current API, and uses the Minecraft.net endpoints if this fails.
