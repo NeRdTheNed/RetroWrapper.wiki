@@ -1,3 +1,17 @@
+# Authentication doesn't work
+
+Over time, the way that connecting to servers has changed, and a number of login endpoints have been changed or taken offline. See [Pokechu22's comment](https://bugs.mojang.com/browse/WEB-1429?focusedId=654620&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#comment-654620) for a full explanation of what endpoints are offline.
+
+Solution:
+
+Per [WEB-1429](https://bugs.mojang.com/browse/WEB-1429), it's possible that this will be fixed by Mojang in the future, so waiting a couple of years may fix this.
+
+Alternatively, the easiest way to patch this is to simply re-direct old endpoints to the [Minecraft.net](https://wiki.vg/Minecraft.net) equivalents.
+
+Using the [current API](https://wiki.vg/Protocol_Encryption) is a more robust solution if the older Minecraft.net endpoints stop working.
+
+RetroWrapper tries to use the current API, and uses the Minecraft.net endpoints if this fails.
+
 # Skins / capes don't load
 
 This is because the URLs used to download skins and capes have changed, as well as the format of the requests.
@@ -111,17 +125,3 @@ Unfortunately, Mojang only has one current sound index for all versions older th
 Solution:
 
 RetroWrapper currently falls back on BetaCraft to get a sound index corresponding to the detected Minecraft version, and downloads / caches the few files not hosted by Mojang from BetaCraft. I plan to implement a custom solution in the future.
-
-# Authentication doesn't work
-
-Over time, the way that connecting to servers has changed, and a number of login endpoints have been changed or taken offline. See [Pokechu22's comment](https://bugs.mojang.com/browse/WEB-1429?focusedId=654620&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#comment-654620) for a full explanation of what endpoints are offline.
-
-Solution:
-
-Per [WEB-1429](https://bugs.mojang.com/browse/WEB-1429), it's possible that this will be fixed by Mojang in the future, so waiting a couple of years may fix this.
-
-Alternatively, the easiest way to patch this is to simply re-direct old endpoints to the [Minecraft.net](https://wiki.vg/Minecraft.net) equivalents.
-
-Using the [current API](https://wiki.vg/Protocol_Encryption) is a more robust solution if the older Minecraft.net endpoints stop working.
-
-RetroWrapper tries to use the current API, and uses the Minecraft.net endpoints if this fails.
