@@ -28,7 +28,7 @@ If a full solution is not needed, listmaps.jsp can be mocked by simply returning
 
 For a full solution, you'll want to handle loading and saving. RetroWrapper implements the method below.
 
-* listmaps.jsp format:
+## listmaps.jsp format:
 
 Send:
 5 levels, with the format of level name, or "-" to indicate no level for this ID, plus ";" to indicate the end of the name.
@@ -37,7 +37,7 @@ Example:
 
 "TestLevel;OtherLevel;-;-;-;"
 
-* save.html format:
+## save.html format:
 
 Receive:
 - UTF: Username
@@ -52,7 +52,7 @@ Save the level to a file corresponding to the level ID, as well as the level nam
 Send:
 - "ok\n" for a successful save, anything else with a newline if not
 
-* load.html format:
+## load.html format:
 
 Get the level ID from the URL parameters.
 
