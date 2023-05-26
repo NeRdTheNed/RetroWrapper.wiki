@@ -225,3 +225,10 @@ This is a vanilla quirk, due to the depth buffer not having enough bits.
 Solution:
 
 RetroWrapper patches calls to Display.create() to be Display.create(new PixelFormat().withDepthBits(24)) instead.
+
+# TODO
+
+- Document Applet parameters
+- Document Classic server connections
+- Document working directory fix
+- Document other URLs
