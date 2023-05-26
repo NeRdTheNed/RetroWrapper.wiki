@@ -1,3 +1,13 @@
+# ARM-based macOS displays colours strangely
+
+For some strange reason, ARM-based macOS uses BGR colours in windowed mode and RGB colours in fullscreen mode.
+
+Solution:
+
+The easiest and best solution is to play in fullscreen, which is possible when wrapping instances with the "update libraries" option. I'd also recommend using the "patch LWJGL natives" option.
+
+RetroWrapper has a set of experimental patches which modify various functions to use BGR colours in windowed mode and RGB colours in fullscreen. Enable these with -Dretrowrapper.enableExperimentalPatches=true. Use -Dretrowrapper.enableExperimentalPatches=true -Dretrowrapper.forceM1PatchToValue=ForceEnable to force the patches to be used.
+
 # Authentication doesn't work
 
 Over time, the way that connecting to servers has changed, and a number of login endpoints have been changed or taken offline. See [Pokechu22's comment](https://bugs.mojang.com/browse/WEB-1429?focusedId=654620&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#comment-654620) for a full explanation of what endpoints are offline.
@@ -11,6 +21,22 @@ Alternatively, the easiest way to patch this is to simply re-direct old endpoint
 Using the [current API](https://wiki.vg/Protocol_Encryption) is a more robust solution if the older Minecraft.net endpoints stop working.
 
 RetroWrapper tries to use the current API, and uses the Minecraft.net endpoints if this fails.
+
+# Minecraft crashes on macOS with a message about native cursors not being supported on macOS
+
+Some versions of Minecraft call the LWJGL method "setNativeCursor" to show / hide the cursor. However, this throws a IllegalStateException on macOS, which Minecraft doesn't handle.
+
+Solution:
+
+RetroWrapper patches these calls to handle this exception.
+
+# Mouse movement doesn't work properly on macOS
+
+Cross platform input is hard and nobody understands.
+
+Solution:
+
+RetroWrapper patches old methods of mouse input and re-implements it using LWJGL methods.
 
 # Old online / offline saving / loading is broken
 
@@ -183,3 +209,11 @@ Unfortunately, Mojang only has one current sound index for all versions older th
 Solution:
 
 RetroWrapper currently falls back on BetaCraft to get a sound index corresponding to the detected Minecraft version, and downloads / caches the few files not hosted by Mojang from BetaCraft. I plan to implement a custom solution in the future.
+
+# The clouds look weird
+
+This is a vanilla quirk, due to the depth buffer not having enough bits.
+
+Solution:
+
+RetroWrapper patches calls to Display.create() to be Display.create(new PixelFormat().withDepthBits(24)) instead.
