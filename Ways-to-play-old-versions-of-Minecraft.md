@@ -1,0 +1,3 @@
+- [RetroWrapper](https://github.com/NeRdTheNed/RetroWrapper): installer for vanilla launcher, MultiMC instance.
+- [BetaCraft](https://betacraft.uk/): launcher for old versions, seperate skin and sound proxy for use outside of the launcher.
+- [MineOnline](https://github.com/craftycodie/MineOnline): launcher for old versions.
