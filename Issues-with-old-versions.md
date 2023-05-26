@@ -12,6 +12,56 @@ Using the [current API](https://wiki.vg/Protocol_Encryption) is a more robust so
 
 RetroWrapper tries to use the current API, and uses the Minecraft.net endpoints if this fails.
 
+# Old online / offline saving / loading is broken
+
+The old online save servers are long gone. Endpoints include:
+
+- http://(applet base url)/listmaps.jsp?user=(username) - List all maps from 0 - 4 for the given user, including empty ones. Note that if this doesn't respond, some old versions of Minecraft also won't save and load locally as well.
+- http://(applet base url)/level/load.html?id=(level id)&user=(username) - Load the given level ID (0 - 4).
+- http://(applet base url)/level/save.html - Save the given level to the given ID.
+
+The applet base URL was www.minecraft.net when launched on minecraft.net.
+
+Solution:
+
+If a full solution is not needed, listmaps.jsp can be mocked by simply returning "-;-;-;-;-;" to indicate five empty save slots. This at least fixes the issues with local saving on some old versions of Minecraft.
+
+For a full solution, you'll want to handle loading and saving. RetroWrapper implements the method below.
+
+* listmaps.jsp format:
+
+Send:
+5 levels, with the format of level name, or "-" to indicate no level for this ID, plus ";" to indicate the end of the name.
+
+Example:
+
+"TestLevel;OtherLevel;-;-;-;"
+
+* save.html format:
+
+Receive:
+- UTF: Username
+- UTF: Auth token
+- UTF: Level name
+- Byte: Level ID (0 - 4)
+- Int: Level length
+- Byte[]: Level data, of length level length
+
+Save the level to a file corresponding to the level ID, as well as the level name.
+
+Send:
+- "ok\n" for a successful save, anything else with a newline if not
+
+* load.html format:
+
+Get the level ID from the URL parameters.
+
+Send:
+- "ok" for a successful load, anything else if not
+- If successful, the level data for the given level ID
+
+More information about the Classic level format can be found [here](https://wiki.vg/Classic_DAT_Format).
+
 # Skins / capes don't load
 
 This is because the URLs used to download skins and capes have changed, as well as the format of the requests.
