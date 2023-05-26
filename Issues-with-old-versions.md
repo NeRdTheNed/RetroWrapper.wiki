@@ -62,6 +62,14 @@ Send:
 
 More information about the Classic level format can be found [here](https://wiki.vg/Classic_DAT_Format).
 
+# Quit button doesn't display
+
+Launching Minecraft from an Applet (calling init() on the Applet) will set a field indicating that it's been launched in an Applet. Among other things, this field can determine if the quit button is shown.
+
+Solution:
+
+ASM / reflection, or not launching Minecraft from an Applet. Currently, after finding the Minecraft field, RetroWrapper finds the first public boolean field of the most super class of the Minecraft class. This is the "launched from an Applet" field. RetroWrapper sets it to false on the Minecraft object.
+
 # Skins / capes don't load
 
 This is because the URLs used to download skins and capes have changed, as well as the format of the requests.
