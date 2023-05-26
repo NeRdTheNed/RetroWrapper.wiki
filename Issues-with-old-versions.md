@@ -1,3 +1,11 @@
+# Alpha 1.1.1 breaks my screen, and also my computer
+
+Alpha 1.1.1 called the LWJGL method Display.setDisplayConfiguration(1.0F, 0.0F, 0.0F) repeatedly, which wasn't a good idea.
+
+Solution:
+
+RetroWrapper no-ops calls to Display.setDisplayConfiguration(1.0F, 0.0F, 0.0F). Alpha 1.1.2 should also be identical to 1.1.1, minus the call to Display.setDisplayConfiguration(1.0F, 0.0F, 0.0F).
+
 # ARM-based macOS displays colours strangely
 
 For some strange reason, ARM-based macOS uses BGR colours in windowed mode and RGB colours in fullscreen mode.
