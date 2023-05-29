@@ -26,9 +26,9 @@ Per [WEB-1429](https://bugs.mojang.com/browse/WEB-1429), it's possible that this
 
 Alternatively, the easiest way to patch this is to simply re-direct old endpoints to the [Minecraft.net](https://wiki.vg/Minecraft.net) equivalents.
 
-Using the [current API](https://wiki.vg/Protocol_Encryption) is a more robust solution if the older Minecraft.net endpoints stop working.
+Using the [current API](https://wiki.vg/Protocol_Encryption) is a more robust solution if the older [Minecraft.net](https://wiki.vg/Minecraft.net) endpoints stop working.
 
-RetroWrapper tries to use the current API, and uses the Minecraft.net endpoints if this fails.
+RetroWrapper tries to use the current API, and uses the [Minecraft.net](https://wiki.vg/Minecraft.net) endpoints if this fails.
 
 # Minecraft crashes on macOS with a message about native cursors not being supported on macOS
 
