@@ -46,7 +46,7 @@ The LWJGL 2 bug occurs on every version that uses it (pre 1.13). It always occur
 
 Solution:
 
-Don't resize the window ¯\_(ツ)_/¯
+Don't resize the window ¯\\_(ツ)_/¯
 
 # Mouse movement doesn't work properly on macOS
 
