@@ -1,10 +1,10 @@
 # Alpha 1.1.1 breaks my screen, and also my computer
 
-Alpha 1.1.1 called the LWJGL method Display.setDisplayConfiguration(1.0F, 0.0F, 0.0F) repeatedly, which wasn't a good idea.
+Alpha 1.1.1 called the LWJGL method `Display.setDisplayConfiguration(1.0F, 0.0F, 0.0F)` repeatedly, which wasn't a good idea.
 
 Solution:
 
-RetroWrapper no-ops calls to Display.setDisplayConfiguration(1.0F, 0.0F, 0.0F). Alpha 1.1.2 should also be identical to 1.1.1, minus the call to Display.setDisplayConfiguration(1.0F, 0.0F, 0.0F).
+RetroWrapper no-ops calls to `Display.setDisplayConfiguration(1.0F, 0.0F, 0.0F)`. Alpha 1.1.2 should also be identical to 1.1.1, minus the call to `Display.setDisplayConfiguration(1.0F, 0.0F, 0.0F)`.
 
 # ARM-based macOS displays colours strangely
 
@@ -14,7 +14,7 @@ Solution:
 
 The easiest solution is to play in fullscreen, which is possible when wrapping instances with the "update libraries" option. I'd also recommend using the "patch LWJGL natives" option.
 
-RetroWrapper has a set of experimental patches which modify various functions to use BGR colours in windowed mode and RGB colours in fullscreen. Enable these with -Dretrowrapper.enableExperimentalPatches=true. Use -Dretrowrapper.enableExperimentalPatches=true -Dretrowrapper.forceM1PatchToValue=ForceEnable to force the patches to be used.
+RetroWrapper has a set of experimental patches which modify various functions to use BGR colours in windowed mode and RGB colours in fullscreen. Enable these with `-Dretrowrapper.enableExperimentalPatches=true`. Use `-Dretrowrapper.enableExperimentalPatches=true -Dretrowrapper.forceM1PatchToValue=ForceEnable` to force the patches to be used.
 
 # Authentication doesn't work
 
@@ -32,7 +32,7 @@ RetroWrapper tries to use the current API, and uses the [Minecraft.net](https://
 
 # Minecraft crashes on macOS with a message about native cursors not being supported on macOS
 
-Some versions of Minecraft call the LWJGL method "setNativeCursor" to show / hide the cursor. However, this throws an IllegalStateException on macOS, which Minecraft doesn't handle.
+Some versions of Minecraft call the LWJGL method `setNativeCursor` to show / hide the cursor. However, this throws an `IllegalStateException` on macOS, which Minecraft doesn't handle.
 
 Solution:
 
@@ -58,7 +58,7 @@ The applet base URL was `www.minecraft.net` when launched on minecraft.net.
 
 Solution:
 
-If a full solution is not needed, listmaps.jsp can be mocked by simply returning "-;-;-;-;-;" to indicate five empty save slots. This at least fixes the issues with local saving on some old versions of Minecraft.
+If a full solution is not needed, `listmaps.jsp` can be mocked by simply returning "-;-;-;-;-;" to indicate five empty save slots. This at least fixes the issues with local saving on some old versions of Minecraft.
 
 For a full solution, you'll want to handle loading and saving. RetroWrapper implements the method below.
 
@@ -98,7 +98,7 @@ More information about the Classic level format can be found [here](https://wiki
 
 # Quit button doesn't display
 
-Launching Minecraft from an Applet (calling init() on the Applet) will set a field indicating that it's been launched in an Applet. Among other things, this field can determine if the quit button is shown.
+Launching Minecraft from an Applet (calling `init()` on the Applet) will set a field indicating that it's been launched in an Applet. Among other things, this field can determine if the quit button is shown.
 
 Solution:
 
@@ -151,7 +151,7 @@ The vanilla launcher solves this by just downloading files ahead of time, which 
 
 If you want to make your own solution, you can parse the assetIndex for the [client .json file](https://minecraft.fandom.com/wiki/Client.json), or use a fixed / custom index of your choosing. When not using per-version sounds, RetroWrapper uses a mix of [legacy.json](https://launchermeta.mojang.com/v1/packages/770572e819335b6c0a053f8378ad88eda189fc14/legacy.json) for the `http://www.minecraft.net/resources/` endpoint, and [pre-1.6.json](https://launchermeta.mojang.com/v1/packages/3d8e55480977e32acd9844e545177e69a52f594b/pre-1.6.json) for the `http://s3.amazonaws.com/MinecraftResources/` endpoint. [This page](https://wiki.vg/Game_files#Assets) describes the index format, and how to download a given asset from the Mojang servers.
 
-When `http://www.minecraft.net/resources/` is requested (classic / indev), you should return a new line separated list of all files in the form (resource name),(resource size),(Unix timestamp).
+When `http://www.minecraft.net/resources/` is requested (classic / indev), you should return a new line separated list of all files in the form `(resource name),(resource size),(Unix timestamp)`.
 
 Example:
 
@@ -224,7 +224,7 @@ This is a vanilla quirk, due to the depth buffer not having enough bits.
 
 Solution:
 
-RetroWrapper patches calls to Display.create() to be Display.create(new PixelFormat().withDepthBits(24)) instead.
+RetroWrapper patches calls to `Display.create()` to be `Display.create(new PixelFormat().withDepthBits(24))` instead.
 
 # TODO
 
