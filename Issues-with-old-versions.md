@@ -12,7 +12,7 @@ For some strange reason, ARM-based macOS uses BGR colours in windowed mode and R
 
 Solution:
 
-The easiest and best solution is to play in fullscreen, which is possible when wrapping instances with the "update libraries" option. I'd also recommend using the "patch LWJGL natives" option.
+The easiest solution is to play in fullscreen, which is possible when wrapping instances with the "update libraries" option. I'd also recommend using the "patch LWJGL natives" option.
 
 RetroWrapper has a set of experimental patches which modify various functions to use BGR colours in windowed mode and RGB colours in fullscreen. Enable these with -Dretrowrapper.enableExperimentalPatches=true. Use -Dretrowrapper.enableExperimentalPatches=true -Dretrowrapper.forceM1PatchToValue=ForceEnable to force the patches to be used.
 
