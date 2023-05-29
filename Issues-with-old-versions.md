@@ -38,6 +38,16 @@ Solution:
 
 RetroWrapper patches these calls to handle this exception.
 
+# Minecraft crashes on macOS when resizing it while windowed
+
+There are at least two issues contributing to this: the use of minecraftApplet, and a LWJGL 2 bug. [BetaCraft](https://betacraft.uk/) and [MCPHackers/LaunchWrapper](https://github.com/MCPHackers/LaunchWrapper) have a "deAWT" patch, which fixes the first issue, but the LWJGL 2 bug still prevents resizing from working. Minecraft 1.6 and onwards aren't affected by the first issue, because they don't use minecraftApplet, but they're still affected by the second issue.
+
+The LWJGL 2 bug occurs on every version that uses it (pre 1.13). It always occurs on ARM-based macOS, but it's a known issue that could affect x86_64 versions of macOS. The bug is most likely caused by a race condition when resizing the window, possibly related to OpenGL contexts or main thread dispatch issues.
+
+Solution:
+
+Don't resize the window ¯\_(ツ)_/¯
+
 # Mouse movement doesn't work properly on macOS
 
 Cross platform input is hard and nobody understands.
