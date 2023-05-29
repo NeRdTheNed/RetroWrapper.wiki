@@ -30,7 +30,7 @@ Using the [current API](https://wiki.vg/Protocol_Encryption) is a more robust so
 
 RetroWrapper tries to use the current API, and uses the [Minecraft.net](https://wiki.vg/Minecraft.net) endpoints if this fails.
 
-# Minecraft crashes on macOS with a message about native cursors not being supported on macOS
+# Minecraft crashes on macOS with a message about native cursors not being supported
 
 Some versions of Minecraft call the LWJGL method `setNativeCursor` to show / hide the cursor. However, this throws an `IllegalStateException` on macOS, which Minecraft doesn't handle.
 
