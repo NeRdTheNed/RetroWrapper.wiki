@@ -1,3 +1,4 @@
 - [RetroWrapper](https://github.com/NeRdTheNed/RetroWrapper): installer for the vanilla launcher, MultiMC instance.
 - [BetaCraft](https://betacraft.uk/): launcher for old versions, seperate skin and sound proxy for use outside of the BetaCraft launcher.
 - [MineOnline](https://github.com/craftycodie/MineOnline): launcher for old versions.
+- [MCPHackers/LaunchWrapper](https://github.com/MCPHackers/LaunchWrapper): [BetterJSONs](https://github.com/MCPHackers/BetterJSONs) can be used with the vanilla launcher, main repo includes instructions for use with MultiMC.
