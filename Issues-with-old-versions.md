@@ -32,7 +32,7 @@ RetroWrapper tries to use the current API, and uses the [Minecraft.net](https://
 
 # Minecraft crashes on macOS with a message about native cursors not being supported on macOS
 
-Some versions of Minecraft call the LWJGL method "setNativeCursor" to show / hide the cursor. However, this throws a IllegalStateException on macOS, which Minecraft doesn't handle.
+Some versions of Minecraft call the LWJGL method "setNativeCursor" to show / hide the cursor. However, this throws an IllegalStateException on macOS, which Minecraft doesn't handle.
 
 Solution:
 
@@ -143,7 +143,7 @@ The URLs used to host resource files have changed over time, as well as the form
 Previous resource URLs include:
 
 - `http://www.minecraft.net/resources/` (with a text-based index format)
-- `http://s3.amazonaws.com/MinecraftResources/` (with an XML based index format)
+- `http://s3.amazonaws.com/MinecraftResources/` (with a XML based index format)
 
 Solution:
 
@@ -167,7 +167,7 @@ This list should end with a new line.
 
 Of note that for these versions is that Mojang renamed "sound/random/wood click.ogg" in their current index to "sound/random/wood_click.ogg". This can be handled by changing the name of this file when parsing the asset index. I also filter the list of files to only include files which were available before the endpoint was changed, to possibly save on network requests and present a more authentic experience.
 
-When `http://s3.amazonaws.com/MinecraftResources/` is requested, you should return an XML file corresponding to the [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html) format.
+When `http://s3.amazonaws.com/MinecraftResources/` is requested, you should return a XML file corresponding to the [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html) format.
 
 Example:
 
