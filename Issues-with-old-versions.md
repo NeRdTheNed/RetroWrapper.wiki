@@ -50,11 +50,11 @@ RetroWrapper patches old methods of mouse input and re-implements it using LWJGL
 
 The old online save servers are long gone. Endpoints include:
 
-- http://(applet base url)/listmaps.jsp?user=(username) - List all maps from 0 - 4 for the given user, including empty ones. Note that if this doesn't respond, some old versions of Minecraft also won't save and load locally as well.
-- http://(applet base url)/level/load.html?id=(level id)&user=(username) - Load the given level ID (0 - 4).
-- http://(applet base url)/level/save.html - Save the given level to the given ID.
+- `http://(applet base url)/listmaps.jsp?user=(username)` - List all maps from 0 - 4 for the given user, including empty ones. Note that if this doesn't respond, some old versions of Minecraft also won't save and load locally as well.
+- `http://(applet base url)/level/load.html?id=(level id)&user=(username)` - Load the given level ID (0 - 4).
+- `http://(applet base url)/level/save.html` - Save the given level to the given ID.
 
-The applet base URL was www.minecraft.net when launched on minecraft.net.
+The applet base URL was `www.minecraft.net` when launched on minecraft.net.
 
 Solution:
 
@@ -110,15 +110,15 @@ This is because the URLs used to download skins and capes have changed, as well 
 
 Previous skin URLs include:
 
-- http://www.minecraft.net/skin/(username).png
-- http://s3.amazonaws.com/MinecraftSkins/(username).png
-- http://skins.minecraft.net/MinecraftSkins/(username).png
+- `http://www.minecraft.net/skin/(username).png`
+- `http://s3.amazonaws.com/MinecraftSkins/(username).png`
+- `http://skins.minecraft.net/MinecraftSkins/(username).png`
 
 Previous cape URLs include:
 
-- http://www.minecraft.net/cloak/get.jsp?user=(username), which would re-direct to http://www.minecraft.net/cloak/(a cape).png
-- http://s3.amazonaws.com/MinecraftCloaks/(username).png
-- http://skins.minecraft.net/MinecraftCloaks/(username).png
+- `http://www.minecraft.net/cloak/get.jsp?user=(username)`, which would re-direct to `http://www.minecraft.net/cloak/(a cape).png`
+- `http://s3.amazonaws.com/MinecraftCloaks/(username).png`
+- `http://skins.minecraft.net/MinecraftCloaks/(username).png`
 
 It's [unlikely](https://bugs.mojang.com/browse/WEB-985) these endpoints will be restored in the future.
 
@@ -142,16 +142,16 @@ The URLs used to host resource files have changed over time, as well as the form
 
 Previous resource URLs include:
 
-- http://www.minecraft.net/resources/ (with a text-based index format)
-- http://s3.amazonaws.com/MinecraftResources/ (with an XML based index format)
+- `http://www.minecraft.net/resources/` (with a text-based index format)
+- `http://s3.amazonaws.com/MinecraftResources/` (with an XML based index format)
 
 Solution:
 
 The vanilla launcher solves this by just downloading files ahead of time, which generally works. The BetaCraft proxy is also a great solution, as it has per-version correct proxies and is generally easy to use.
 
-If you want to make your own solution, you can parse the assetIndex for the [client .json file](https://minecraft.fandom.com/wiki/Client.json), or use a fixed / custom index of your choosing. When not using per-version sounds, RetroWrapper uses a mix of [legacy.json](https://launchermeta.mojang.com/v1/packages/770572e819335b6c0a053f8378ad88eda189fc14/legacy.json) for the http://www.minecraft.net/resources/ endpoint, and [pre-1.6.json](https://launchermeta.mojang.com/v1/packages/3d8e55480977e32acd9844e545177e69a52f594b/pre-1.6.json) for the http://s3.amazonaws.com/MinecraftResources/ endpoint. [This page](https://wiki.vg/Game_files#Assets) describes the index format, and how to download a given asset from the Mojang servers.
+If you want to make your own solution, you can parse the assetIndex for the [client .json file](https://minecraft.fandom.com/wiki/Client.json), or use a fixed / custom index of your choosing. When not using per-version sounds, RetroWrapper uses a mix of [legacy.json](https://launchermeta.mojang.com/v1/packages/770572e819335b6c0a053f8378ad88eda189fc14/legacy.json) for the `http://www.minecraft.net/resources/` endpoint, and [pre-1.6.json](https://launchermeta.mojang.com/v1/packages/3d8e55480977e32acd9844e545177e69a52f594b/pre-1.6.json) for the `http://s3.amazonaws.com/MinecraftResources/` endpoint. [This page](https://wiki.vg/Game_files#Assets) describes the index format, and how to download a given asset from the Mojang servers.
 
-When http://www.minecraft.net/resources/ is requested (classic / indev), you should return a new line separated list of all files in the form (resource name),(resource size),(Unix timestamp).
+When `http://www.minecraft.net/resources/` is requested (classic / indev), you should return a new line separated list of all files in the form (resource name),(resource size),(Unix timestamp).
 
 Example:
 
@@ -167,7 +167,7 @@ This list should end with a new line.
 
 Of note that for these versions is that Mojang renamed "sound/random/wood click.ogg" in their current index to "sound/random/wood_click.ogg". This can be handled by changing the name of this file when parsing the asset index. I also filter the list of files to only include files which were available before the endpoint was changed, to possibly save on network requests and present a more authentic experience.
 
-When http://s3.amazonaws.com/MinecraftResources/ is requested, you should return an XML file corresponding to the [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html) format.
+When `http://s3.amazonaws.com/MinecraftResources/` is requested, you should return an XML file corresponding to the [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html) format.
 
 Example:
 
@@ -206,7 +206,7 @@ Example:
 
 Many of these fields are not used. Each file, folder, and subfolder should at least have a contents entry with a key and size.
 
-Finally, of note for both when http://www.minecraft.net/resources/ and http://s3.amazonaws.com/MinecraftResources/ are requested, you should probably skip all top-level files (any files not in a folder).
+Finally, of note for both when `http://www.minecraft.net/resources/` and `http://s3.amazonaws.com/MinecraftResources/` are requested, you should probably skip all top-level files (any files not in a folder).
 
 RetroWrapper caches all index .json files and asset files downloaded to folders corresponding to the index. Additionally, RetroWrapper checks the vanilla launcher's index cache (under assets/indexes) and asset cache (under assets/objects) for already downloaded files as well as various fallback locations (the resources folder, various locations relative to the launch directory if this is not the vanilla launcher etc) to save on network requests and allow better offline play.
 
