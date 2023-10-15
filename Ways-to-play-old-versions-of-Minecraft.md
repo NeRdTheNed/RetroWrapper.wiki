@@ -2,3 +2,4 @@
 - [BetaCraft](https://betacraft.uk/): launcher for old versions, seperate skin and sound proxy for use outside of the BetaCraft launcher.
 - [MineOnline](https://github.com/craftycodie/MineOnline): launcher for old versions.
 - [MCPHackers/LaunchWrapper](https://github.com/MCPHackers/LaunchWrapper): [BetterJSONs](https://github.com/MCPHackers/BetterJSONs) can be used with the vanilla launcher, main repo includes instructions for use with MultiMC.
+- [(Future support) Prism Launcher](https://prismlauncher.org/) - TheKodeToad is working on bringing a number of legacy fixes to Prism Launcher, which will likely be included in a future release. It also includes support for using M1 LWJGL natives on macOS, and ARM LWJGL natives on Linux, which may fix fullscreen issues and crashes.
