@@ -1,5 +1,6 @@
 RetroWrapper supports a number of features which are enabled through Java arguments:
 
+- `-Dretrowrapper.bitDepthFixBits=(bit depth)`: The size in bits of the depth buffer used for the bit depth fix. Defaults to 24.
 - `-Dretrowrapper.disableMouseReplacementPatches`: If specified, disable mouse input replacement patches. These patches fix mouse movement on a number of older version of Minecraft, and may be required for mouse movement to work on macOS.
 - `-Dretrowrapper.disableQuitButtonFix=(true, false)`: Disable the quit button fix. Defaults to false.
 - `-Dretrowrapper.doUpdateCheck=(true, false)`: Check for updates on launch. Defaults to true.
